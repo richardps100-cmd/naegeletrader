@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mauricio Naegele · Análise Gráfica Profissional</title>
+<meta name="description" content="Mentoria de trading com Mauricio Naegele. Aprenda análise gráfica, estrutura de mercado, oferta e demanda e desenvolva seu próprio método operacional."/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --green:#00A65A;
+  --green-light:#00C076;
+  --green-bg:#E8F8F1;
+  --red:#D93025;
+  --red-bg:#FDEEEE;
+  --gold:#A0802A;
+  --bg:#F7F8FA;
+  --bg2:#FFFFFF;
+  --bg3:#EFF1F5;
+  --border:#E2E6EC;
+  --text:#1A1D23;
+  --muted:#5A6272;
+  --light:#8A94A6;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;font-size:15px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:#fff;border-bottom:1px solid var(--border);padding:0 1.5rem;height:58px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-size:16px;font-weight:800;color:var(--text);letter-spacing:0.02em}
+.nav-logo span{color:var(--green)}
+.nav-wpp{background:var(--green);color:#fff;font-size:13px;font-weight:700;padding:9px 18px;border-radius:50px;border:none;cursor:pointer;display:flex;align-items:center;gap:7px;text-decoration:none}
+.nav-wpp:hover{background:#008f4d}
+
+.hero{background:#fff;padding:5rem 1.5rem 2.5rem;text-align:center;border-bottom:1px solid var(--border)}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:var(--green-bg);border:1px solid rgba(0,166,90,0.2);border-radius:100px;padding:5px 16px;font-size:12px;color:var(--green);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:1.5rem}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:blink 2s infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+h1{font-size:clamp(26px,6vw,44px);font-weight:800;line-height:1.13;letter-spacing:-0.025em;margin-bottom:1.1rem;color:var(--text)}
+h1 em{font-style:normal;color:var(--green)}
+.hero-sub{font-size:16px;line-height:1.75;color:var(--muted);margin-bottom:2.25rem;max-width:520px;margin-left:auto;margin-right:auto}
+.hero-btns{display:flex;flex-direction:column;gap:10px;align-items:center}
+.btn-primary{background:var(--green);color:#fff;font-weight:700;font-size:15px;padding:15px 28px;border-radius:8px;border:none;cursor:pointer;width:100%;max-width:360px;display:flex;align-items:center;justify-content:center;gap:9px;transition:background 0.2s}
+.btn-primary:hover{background:#008f4d}
+.btn-secondary{background:transparent;color:var(--text);font-size:14px;padding:14px 28px;border-radius:8px;border:1.5px solid var(--border);cursor:pointer;font-weight:600;width:100%;max-width:360px;transition:border-color 0.2s}
+.btn-secondary:hover{border-color:#bbb}
+.chart-wrap{margin:2.5rem auto 0;max-width:580px}
+
+.ticker{background:var(--bg3);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:0.85rem 1.5rem;display:flex;gap:2rem;overflow-x:auto;scrollbar-width:none}
+.ticker::-webkit-scrollbar{display:none}
+.tick{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.tick-name{font-size:11px;font-weight:700;color:var(--light);letter-spacing:0.07em}
+.tick-val{font-size:14px;font-weight:700;color:var(--text)}
+.tick-chg{font-size:12px;font-weight:700}
+.up{color:var(--green)}
+.dn{color:var(--red)}
+
+section{padding:3.5rem 1.5rem}
+.sec-inner{max-width:900px;margin:0 auto}
+.sec-tag{font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--green);margin-bottom:0.5rem}
+h2{font-size:clamp(22px,4vw,32px);font-weight:800;letter-spacing:-0.02em;line-height:1.2;margin-bottom:0.75rem;color:var(--text)}
+.sec-sub{font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:2rem}
+
+.sobre-foto{width:100%;max-width:300px;border-radius:14px;display:block;margin:0 auto 2rem;border:3px solid var(--green-bg)}
+.sobre-p{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:1rem}
+.sobre-p strong{color:var(--text);font-weight:700}
+.met-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:1.5rem}
+.met-item{font-size:13px;color:var(--muted);padding:8px 12px;background:var(--bg3);border-radius:7px;border-left:3px solid var(--green);font-weight:600}
+
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.35rem;border-top:3px solid transparent;transition:border-color 0.2s}
+.card.green-top{border-top-color:var(--green)}
+.card.red-top{border-top-color:var(--red)}
+.card-icon{width:38px;height:38px;background:var(--green-bg);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:0.9rem}
+.card h3{font-size:15px;font-weight:700;margin-bottom:6px;color:var(--text)}
+.card p{font-size:13px;color:var(--muted);line-height:1.6}
+
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.t-step{background:#fff;border:1px solid var(--border);border-radius:10px;padding:1rem 1.1rem;display:flex;align-items:flex-start;gap:10px}
+.t-num{width:28px;height:28px;background:var(--green-bg);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--green);flex-shrink:0}
+.t-title{font-size:13px;font-weight:600;color:var(--text);line-height:1.4}
+
+.pq-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lista-box{background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.35rem}
+.lista-box h3{font-size:13px;font-weight:700;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border)}
+.lista-box ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.lista-box li{font-size:14px;display:flex;align-items:flex-start;gap:9px;line-height:1.5;color:var(--muted)}
+.ck{color:var(--green);font-weight:800;flex-shrink:0}
+.cx{color:var(--red);font-weight:800;flex-shrink:0}
+
+.depo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.depo{background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.35rem}
+.depo-hd{display:flex;align-items:center;gap:11px;margin-bottom:0.9rem}
+.av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0}
+.depo-name{font-weight:700;font-size:14px;color:var(--text)}
+.depo-since{font-size:12px;color:var(--light)}
+.stars{color:#F5A623;font-size:13px;margin-bottom:0.6rem}
+.depo-txt{font-size:14px;color:var(--muted);line-height:1.7}
+
+.filo-box{background:var(--green-bg);border:1px solid rgba(0,166,90,0.15);border-radius:14px;padding:2.5rem 2rem;text-align:center}
+.filo-box p{font-size:17px;line-height:1.85;color:var(--text);font-style:italic;max-width:680px;margin:0 auto}
+.filo-box em{font-style:normal;color:var(--green);font-weight:700}
+
+.faq-list{display:flex;flex-direction:column;gap:8px}
+.faq-item{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.faq-q{padding:1.1rem 1.35rem;font-size:15px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--text);user-select:none}
+.faq-q .ico{font-size:22px;color:var(--green);font-weight:300;line-height:1;transition:transform 0.2s}
+.faq-a{font-size:14px;color:var(--muted);line-height:1.75;padding:0 1.35rem 1.1rem;display:none}
+.faq-item.open .faq-a{display:block}
+.faq-item.open .faq-q .ico{transform:rotate(45deg)}
+
+.cta-final{background:var(--text);padding:4.5rem 1.5rem;text-align:center}
+.cta-final h2{color:#fff;margin-bottom:0.9rem}
+.cta-final p{color:rgba(255,255,255,0.65);font-size:16px;line-height:1.75;margin-bottom:2.5rem;max-width:480px;margin-left:auto;margin-right:auto}
+.btn-wpp{background:#25D366;color:#000;font-weight:800;font-size:16px;padding:17px 36px;border-radius:50px;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:11px;width:100%;max-width:360px;justify-content:center;transition:background 0.2s}
+.btn-wpp:hover{background:#1ebe5d}
+
+.wpp-float{position:fixed;bottom:22px;right:22px;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:999;box-shadow:0 4px 16px rgba(37,211,102,0.45);transition:transform 0.2s}
+.wpp-float:hover{transform:scale(1.08)}
+
+footer{background:#fff;border-top:1px solid var(--border);padding:2rem 1.5rem;text-align:center}
+footer p{font-size:13px;color:var(--light);margin-bottom:4px}
+footer strong{color:var(--text);font-weight:700}
+footer a{color:var(--green);font-weight:700}
+
+.bg-white{background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+
+@media(max-width:600px){
+  .pq-grid{grid-template-columns:1fr}
+  .met-grid{grid-template-columns:1fr 1fr}
+  .cards-grid{grid-template-columns:1fr 1fr}
+  .timeline{grid-template-columns:1fr 1fr}
+  .depo-grid{grid-template-columns:1fr}
+  .filo-box{padding:1.75rem 1.25rem}
+  .filo-box p{font-size:15px}
+}
+@media(max-width:400px){
+  .cards-grid{grid-template-columns:1fr}
+  .timeline{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">MN <span>·</span> Trader</div>
+  <a class="nav-wpp" href="https://wa.me/5521994960237?text=Ol%C3%A1+Mauricio%2C+gostaria+de+conhecer+a+mentoria!" target="_blank">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Falar agora
+  </a>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge"><div class="dot"></div>Análise Gráfica Profissional</div>
+  <h1>Aprenda a Ler o Mercado<br><em>Antes que Ele se Mova</em></h1>
+  <p class="hero-sub">A maioria dos traders tenta adivinhar. Mauricio Naegele ensina a compreender a origem dos movimentos, identificar desequilíbrios e interpretar a intenção dos grandes participantes.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="window.open('https://wa.me/5521994960237?text=Quero+solicitar+minha+Sess%C3%A3o+de+Diagn%C3%B3stico+Trader!','_blank')">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Solicitar Diagnóstico Trader
+    </button>
+    <button class="btn-secondary" onclick="document.getElementById('metodologia').scrollIntoView({behavior:'smooth'})">Conhecer a Metodologia</button>
+  </div>
+
+  <div class="chart-wrap">
+    <svg viewBox="0 0 580 210" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block">
+      <rect x="0" y="0" width="580" height="210" fill="#F7F8FA" rx="12"/>
+      <line x1="0" y1="52" x2="580" y2="52" stroke="#E2E6EC" stroke-width="1"/>
+      <line x1="0" y1="105" x2="580" y2="105" stroke="#E2E6EC" stroke-width="1"/>
+      <line x1="0" y1="158" x2="580" y2="158" stroke="#E2E6EC" stroke-width="1"/>
+      <rect x="0" y="162" width="580" height="38" fill="rgba(0,166,90,0.06)"/>
+      <line x1="0" y1="162" x2="580" y2="162" stroke="rgba(0,166,90,0.35)" stroke-width="1" stroke-dasharray="5,4"/>
+      <text x="6" y="157" fill="rgba(0,166,90,0.65)" font-size="9" font-family="monospace" font-weight="700">DEMANDA</text>
+      <rect x="0" y="8" width="580" height="30" fill="rgba(217,48,37,0.05)"/>
+      <line x1="0" y1="38" x2="580" y2="38" stroke="rgba(217,48,37,0.3)" stroke-width="1" stroke-dasharray="5,4"/>
+      <text x="6" y="50" fill="rgba(217,48,37,0.55)" font-size="9" font-family="monospace" font-weight="700">OFERTA</text>
+      <line x1="22" y1="140" x2="22" y2="175" stroke="#D93025" stroke-width="1.5"/>
+      <rect x="15" y="150" width="14" height="20" fill="#D93025" rx="1"/>
+      <line x1="50" y1="125" x2="50" y2="170" stroke="#00A65A" stroke-width="1.5"/>
+      <rect x="43" y="137" width="14" height="26" fill="#00A65A" rx="1"/>
+      <line x1="78" y1="105" x2="78" y2="162" stroke="#00A65A" stroke-width="1.5"/>
+      <rect x="71" y="116" width="14" height="32" fill="#00A65A" rx="1"/>
+      <line x1="106" y1="82" x2="106" y2="150" stroke="#D93025" stroke-width="1.5"/>
+      <rect x="99" y="96" width="14" height="36" fill="#D93025" rx="1"/>
+      <line x1="134" y1="148" x2="134" y2="175" stroke="#00A65A" stroke-width="1.5"/>
+      <rect x="127" y="156" width="14" height="15" fill="#00A65A" rx="1"/>
+      <line x1="162" y1="128" x2="162" y2="165" stroke="#00A65A" stroke-width="1.5"/>
+      <rect x="155" y="137" width="14" height="22" fill="#00A65A" rx="1"/>
+      <line x1="190" y1="100" x2="190" y2="152" stroke="#00A65A" stroke-width="1.5"/>
+      <rect x="183" y="112" width="14" height="28" fill="#00A65A" rx="1"/>
+      <line x1="218" y1="72" x2="218" y2="125" stroke="#D93025" stroke-width="1.5"/>
+      <rect x="211" y="84" width="14" height="28" fill="#D93025" rx="1"/>
+      <line x1="246" y1="56" x2="246" y2="108" stroke="#00A65A" stroke-width="1.5"/>
+      <rect x="239" y="67" width="14" height="30" fill="#00A65A" rx="1"/>
+      <line x1="274" y1="40" x2="274" y2="90" stroke="#00A65A" stroke-width="1.5"/>
+      <rect x="267" y="51" width="14" height="28" fill="#00A65A" rx="1"/>
+      <line x1="302" y1="33" x2="302" y2="80" stroke="#D93025" stroke-width="1.5"/>
+      <rect x="295" y="43" width="14" height="25" fill="#D93025" rx="1"/>
+      <line x1="330" y1="26" x2="330" y2="70" stroke="#00A65A" stroke-width="1.5"/>
+      <rect x="323" y="35" width="14" height="25" fill="#00A65A" rx="1"/>
+      <line x1="358" y1="18" x2="358" y2="58" stroke="#00A65A" stroke-width="1.5"/>
+      <rect x="351" y="26" width="14" height="24" fill="#00A65A" rx="1"/>
+      <line x1="386" y1="22" x2="386" y2="62" stroke="#D93025" stroke-width="1.5"/>
+      <rect x="379" y="30" width="14" height="22" fill="#D93025" rx="1"/>
+      <line x1="414" y1="14" x2="414" y2="54" stroke="#00A65A" stroke-width="1.5"/>
+      <rect x="407" y="22" width="14" height="22" fill="#00A65A" rx="1"/>
+      <line x1="442" y1="12" x2="442" y2="50" stroke="#00A65A" stroke-width="1.5"/>
+      <rect x="435" y="19" width="14" height="22" fill="#00A65A" rx="1"/>
+      <line x1="470" y1="17" x2="470" y2="58" stroke="#D93025" stroke-width="1.5"/>
+      <rect x="463" y="25" width="14" height="22" fill="#D93025" rx="1"/>
+      <line x1="498" y1="12" x2="498" y2="50" stroke="#00A65A" stroke-width="1.5"/>
+      <rect x="491" y="19" width="14" height="22" fill="#00A65A" rx="1"/>
+      <line x1="526" y1="10" x2="526" y2="46" stroke="#00A65A" stroke-width="1.5"/>
+      <rect x="519" y="17" width="14" height="20" fill="#00A65A" rx="1"/>
+      <line x1="554" y1="15" x2="554" y2="52" stroke="#D93025" stroke-width="1.5"/>
+      <rect x="547" y="22" width="14" height="20" fill="#D93025" rx="1"/>
+      <path d="M22 162 C120 148 220 112 300 82 C360 58 430 36 570 14" stroke="rgba(160,128,42,0.55)" stroke-width="1.8" fill="none"/>
+      <path d="M22 155 C120 138 220 104 300 74 C360 50 430 30 570 10" stroke="rgba(0,166,90,0.4)" stroke-width="1.5" fill="none"/>
+      <text x="460" y="202" fill="rgba(90,98,114,0.4)" font-size="9" font-family="monospace">WIN — WINFUT</text>
+    </svg>
+  </div>
+</div>
+
+<div class="ticker">
+  <div class="tick"><span class="tick-name">WIN</span><span class="tick-val">129.840</span><span class="tick-chg up">▲ +0,82%</span></div>
+  <div class="tick"><span class="tick-name">IND</span><span class="tick-val">130.120</span><span class="tick-chg up">▲ +1,04%</span></div>
+  <div class="tick"><span class="tick-name">DOL</span><span class="tick-val">5.748</span><span class="tick-chg dn">▼ −0,31%</span></div>
+  <div class="tick"><span class="tick-name">BTC/USD</span><span class="tick-val">$104.220</span><span class="tick-chg up">▲ +2,15%</span></div>
+</div>
+
+<section>
+  <div class="sec-inner">
+    <div class="sec-tag">O Mentor</div>
+    <h2>Quem é Mauricio Naegele</h2>
+    <img src="mauricio.webp" class="sobre-foto" alt="Mauricio Naegele — Trader Profissional" onerror="this.style.display='none'"/>
+    <p class="sobre-p">Trader profissional especializado em <strong>análise gráfica e leitura estrutural do mercado</strong>. Sua metodologia é construída sobre o comportamento real do preço — não sobre indicadores ou automações.</p>
+    <p class="sobre-p">O foco não é prever o futuro. O foco é <strong>entender o que o mercado está comunicando</strong> através de cada movimento, cada topo, cada fundo.</p>
+    <div class="met-grid">
+      <div class="met-item">Estrutura de mercado</div>
+      <div class="met-item">Topos e fundos</div>
+      <div class="met-item">Oferta e demanda</div>
+      <div class="met-item">Acumulação</div>
+      <div class="met-item">Liquidez</div>
+      <div class="met-item">Tendências</div>
+      <div class="met-item">Correções inteligentes</div>
+      <div class="met-item">Fibonacci</div>
+      <div class="met-item">Mapeamento</div>
+      <div class="met-item">Plano operacional</div>
+    </div>
+  </div>
+</section>
+
+<section id="metodologia" class="bg-white">
+  <div class="sec-inner">
+    <div class="sec-tag">Diferencial</div>
+    <h2>Você Não Aprende Entradas.<br>Aprende a <span style="color:var(--green)">Pensar Como Trader.</span></h2>
+    <p class="sec-sub">Cada etapa foi construída para desenvolver uma visão analítica real — não dependência de sinais prontos.</p>
+    <div class="cards-grid">
+      <div class="card green-top">
+        <div class="card-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#00A65A" stroke-width="2.2"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-3 3"/></svg></div>
+        <h3>Estrutura de Mercado</h3>
+        <p>Entenda quem está controlando o movimento e quando o controle muda de mãos.</p>
+      </div>
+      <div class="card green-top">
+        <div class="card-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#00A65A" stroke-width="2.2"><rect x="2" y="3" width="5" height="18" rx="1"/><rect x="9.5" y="8" width="5" height="13" rx="1"/><rect x="17" y="5" width="5" height="16" rx="1"/></svg></div>
+        <h3>Oferta e Demanda</h3>
+        <p>Identifique regiões onde compradores e vendedores institucionais realmente atuam.</p>
+      </div>
+      <div class="card red-top">
+        <div class="card-icon" style="background:var(--red-bg)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#D93025" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></div>
+        <h3>Liquidez</h3>
+        <p>Aprenda onde o mercado busca ordens antes de se movimentar com força.</p>
+      </div>
+      <div class="card green-top">
+        <div class="card-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#00A65A" stroke-width="2.2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <h3>Acumulação</h3>
+        <p>Reconheça períodos em que grandes participantes constroem posições discretamente.</p>
+      </div>
+      <div class="card green-top">
+        <div class="card-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#00A65A" stroke-width="2.2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+        <h3>Tendências</h3>
+        <p>Diferencie continuidade de exaustão. Opere a favor do fluxo real.</p>
+      </div>
+      <div class="card green-top">
+        <div class="card-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#00A65A" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+        <h3>Mapeamento</h3>
+        <p>Crie cenários de alta probabilidade antes da operação, com critérios claros.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-inner">
+    <div class="sec-tag">Mentoria</div>
+    <h2>O Caminho do Iniciante ao Trader Estrutural</h2>
+    <p class="sec-sub">10 etapas progressivas que desenvolvem a sua leitura de mercado do zero ao plano operacional completo.</p>
+    <div class="timeline">
+      <div class="t-step"><div class="t-num">1</div><div class="t-title">Movimentação dos preços</div></div>
+      <div class="t-step"><div class="t-num">2</div><div class="t-title">Visão dos tempos gráficos</div></div>
+      <div class="t-step"><div class="t-num">3</div><div class="t-title">Topos e fundos</div></div>
+      <div class="t-step"><div class="t-num">4</div><div class="t-title">Oferta e demanda</div></div>
+      <div class="t-step"><div class="t-num">5</div><div class="t-title">Acumulação de capital</div></div>
+      <div class="t-step"><div class="t-num">6</div><div class="t-title">Identificação de tendências</div></div>
+      <div class="t-step"><div class="t-num">7</div><div class="t-title">Fibonacci contextual</div></div>
+      <div class="t-step"><div class="t-num">8</div><div class="t-title">Pullbacks e liquidez</div></div>
+      <div class="t-step"><div class="t-num">9</div><div class="t-title">Mapeamento operacional</div></div>
+      <div class="t-step"><div class="t-num">10</div><div class="t-title">Construção do plano</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-white">
+  <div class="sec-inner">
+    <div class="sec-tag">Perfil Ideal</div>
+    <h2>Esta Mentoria é Para Você?</h2>
+    <div class="pq-grid">
+      <div class="lista-box">
+        <h3 style="color:var(--green)">✓ É para você se...</h3>
+        <ul>
+          <li><span class="ck">✓</span> Quer parar de operar por emoção</li>
+          <li><span class="ck">✓</span> Deseja entender o comportamento real do preço</li>
+          <li><span class="ck">✓</span> Busca consistência acima de resultado pontual</li>
+          <li><span class="ck">✓</span> Quer desenvolver leitura de mercado própria</li>
+          <li><span class="ck">✓</span> Está cansado de indicadores milagrosos</li>
+          <li><span class="ck">✓</span> Deseja construir um método sólido</li>
+        </ul>
+      </div>
+      <div class="lista-box">
+        <h3 style="color:var(--red)">✕ Não é para você se...</h3>
+        <ul>
+          <li><span class="cx">✕</span> Procura enriquecimento rápido</li>
+          <li><span class="cx">✕</span> Busca sinais prontos sem entender o porquê</li>
+          <li><span class="cx">✕</span> Quer ganhar sem dedicação aos estudos</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-inner">
+    <div class="sec-tag">Alunos</div>
+    <h2>O Que Dizem os Alunos</h2>
+    <div class="depo-grid">
+      <div class="depo">
+        <div class="depo-hd">
+          <div class="av" style="background:var(--green-bg);color:var(--green)">RL</div>
+          <div><div class="depo-name">Rafael L.</div><div class="depo-since">Aluno há 6 meses</div></div>
+        </div>
+        <div class="stars">★★★★★</div>
+        <p class="depo-txt">"Aprendi a enxergar o mercado de uma forma completamente diferente. A leitura de oferta e demanda mudou minha abordagem totalmente."</p>
+      </div>
+      <div class="depo">
+        <div class="depo-hd">
+          <div class="av" style="background:#FEF9EC;color:var(--gold)">CP</div>
+          <div><div class="depo-name">Carla P.</div><div class="depo-since">Aluna há 4 meses</div></div>
+        </div>
+        <div class="stars">★★★★★</div>
+        <p class="depo-txt">"Antes dependia de indicadores. Hoje consigo mapear cenários com antecedência. O método do Mauricio é diferente de tudo que já estudei."</p>
+      </div>
+      <div class="depo">
+        <div class="depo-hd">
+          <div class="av" style="background:var(--red-bg);color:var(--red)">FM</div>
+          <div><div class="depo-name">Felipe M.</div><div class="depo-since">Aluno há 8 meses</div></div>
+        </div>
+        <div class="stars">★★★★★</div>
+        <p class="depo-txt">"A parte de estrutura e liquidez foi o divisor de águas. Finalmente entendi por que o preço se movia contra minha posição."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-white">
+  <div class="sec-inner">
+    <div class="sec-tag">Filosofia</div>
+    <h2>O Mercado Deixa Rastros</h2>
+    <div class="filo-box">
+      <p>O preço não se movimenta de forma aleatória. Cada movimento representa uma disputa entre compradores e vendedores. Quem aprende a interpretar essa dinâmica passa a <em>enxergar o mercado sob uma perspectiva completamente diferente.</em></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-inner">
+    <div class="sec-tag">Dúvidas</div>
+    <h2>Perguntas Frequentes</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Preciso ser iniciante? <span class="ico">+</span></div>
+        <div class="faq-a">Não. A mentoria atende iniciantes e traders experientes que buscam uma abordagem mais estruturada e profissional.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">A mentoria serve para qualquer mercado? <span class="ico">+</span></div>
+        <div class="faq-a">Sim. A metodologia é baseada na leitura estrutural do preço, aplicável a índices (WIN, IND), dólar, ações, criptomoedas e qualquer ativo com liquidez.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Existe acompanhamento durante a mentoria? <span class="ico">+</span></div>
+        <div class="faq-a">Sim. O processo inclui acompanhamento direto, revisão de operações e suporte para construção do seu plano operacional.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Quanto tempo leva para aprender? <span class="ico">+</span></div>
+        <div class="faq-a">Depende da dedicação. Alunos consistentes desenvolvem leitura de mercado real em 3 a 6 meses de prática.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Como funciona o acesso? <span class="ico">+</span></div>
+        <div class="faq-a">O processo começa com uma Sessão Estratégica de Diagnóstico Trader — gratuita — para entender seu momento e verificar se a mentoria faz sentido para você.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-final">
+  <div class="sec-tag" style="display:inline-block;margin-bottom:0.75rem;color:#00C076">Próximo passo</div>
+  <h2>Pare de Tentar Adivinhar.<br>Comece a <span style="color:#00C076">Entender.</span></h2>
+  <p>Solicite uma Sessão Estratégica de Diagnóstico Trader — gratuita — e descubra se a mentoria faz sentido para o seu momento.</p>
+  <button class="btn-wpp" onclick="window.open('https://wa.me/5521994960237?text=Ol%C3%A1+Mauricio%2C+quero+agendar+minha+Sess%C3%A3o+de+Diagn%C3%B3stico+Trader!','_blank')">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Falar com Mauricio
+  </button>
+</div>
+
+<footer>
+  <p><strong>Mauricio Naegele · Análise Gráfica Profissional</strong></p>
+  <p>WhatsApp: <a href="https://wa.me/5521994960237">+55 21 99496-0237</a></p>
+  <p style="margin-top:12px">Este site não constitui recomendação de investimento. Trading envolve riscos.</p>
+</footer>
+
+<div class="wpp-float" onclick="window.open('https://wa.me/5521994960237?text=Ol%C3%A1+Mauricio%2C+vi+seu+site+e+gostaria+de+saber+mais+sobre+a+mentoria!','_blank')" title="Falar pelo WhatsApp" role="button" aria-label="Abrir WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</div>
+
+</body>
+</html>
